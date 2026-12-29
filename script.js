@@ -164,6 +164,7 @@ document.querySelector('[data-copy-order]').addEventListener('click', async () =
 const finderName = document.querySelector('[data-finder-name]');
 const finderDescription = document.querySelector('[data-finder-description]');
 const finderAdd = document.querySelector('[data-finder-add]');
+finderAdd.dataset.addProduct = recommendations.suave.product;
 document.querySelectorAll('[data-profile]').forEach((button) => {
   button.addEventListener('click', () => {
     const recommendation = recommendations[button.dataset.profile];
