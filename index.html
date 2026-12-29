@@ -10,6 +10,7 @@
   <meta property="og:description" content="Café de especialidad, tostado con cuidado y servido como se debe." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -34,9 +35,15 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="#historia">Historia</a></li>
           <li><a class="nav-link" href="#menu">Carta</a></li>
+          <li><a class="nav-link" href="#encuentra-tu-cafe">Encuentra tu café</a></li>
           <li><a class="nav-link" href="#espacio">El espacio</a></li>
         </ul>
-        <a class="btn btn-primary nav-cta" href="#visitanos">Visítanos</a>
+        <div class="nav-actions">
+          <button class="cart-trigger" type="button" data-open-cart aria-label="Abrir pedido, 0 productos">
+            Pedido <span class="cart-count" data-cart-count aria-live="polite">0</span>
+          </button>
+          <a class="btn btn-primary nav-cta" href="#visitanos">Visítanos</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -124,8 +131,9 @@
             </div>
             <div class="menu-card-body">
               <p class="menu-card-cat mono">Clásicos</p>
-              <h3 class="menu-card-title">Espresso &amp; Latte</h3>
-              <p class="menu-card-desc">La base de todo. Espresso balanceado, cappuccino cremoso o un latte con arte en cada taza.</p>
+              <h3 class="menu-card-title">Latte de la casa</h3>
+              <p class="menu-card-desc">Espresso de temporada, leche sedosa y notas de chocolate y panela.</p>
+              <div class="product-buy"><span class="product-price">$4.20</span><button class="add-to-cart" type="button" data-add-product="latte">Añadir <span class="sr-only">Latte de la casa</span></button></div>
             </div>
           </article>
 
@@ -135,8 +143,9 @@
             </div>
             <div class="menu-card-body">
               <p class="menu-card-cat mono">De filtro</p>
-              <h3 class="menu-card-title">Métodos de origen</h3>
-              <p class="menu-card-desc">V60, Chemex o prensa francesa. Cada método revela notas distintas del mismo grano.</p>
+              <h3 class="menu-card-title">V60 del día</h3>
+              <p class="menu-card-desc">Filtrado lento para descubrir los matices frutales del origen invitado.</p>
+              <div class="product-buy"><span class="product-price">$4.80</span><button class="add-to-cart" type="button" data-add-product="v60">Añadir <span class="sr-only">V60 del día</span></button></div>
             </div>
           </article>
 
@@ -146,8 +155,9 @@
             </div>
             <div class="menu-card-body">
               <p class="menu-card-cat mono">Fríos</p>
-              <h3 class="menu-card-title">Cold brew &amp; helados</h3>
-              <p class="menu-card-desc">Infusión lenta en frío, refrescante y suave. Perfecto para cualquier hora del día.</p>
+              <h3 class="menu-card-title">Cold brew cítrico</h3>
+              <p class="menu-card-desc">Dieciocho horas en frío, naranja fresca y un final limpio y dulce.</p>
+              <div class="product-buy"><span class="product-price">$4.50</span><button class="add-to-cart" type="button" data-add-product="cold-brew">Añadir <span class="sr-only">Cold brew cítrico</span></button></div>
             </div>
           </article>
         </div>
@@ -156,23 +166,47 @@
           <div class="menu-list-col">
             <h3 class="menu-list-title">Bebidas</h3>
             <ul class="menu-list">
-              <li><span class="menu-item-name">Espresso</span><span class="menu-item-line"></span><span class="menu-item-note">simple / doble</span></li>
-              <li><span class="menu-item-name">Americano</span><span class="menu-item-line"></span><span class="menu-item-note">caliente / hielo</span></li>
-              <li><span class="menu-item-name">Cappuccino</span><span class="menu-item-line"></span><span class="menu-item-note">cremoso</span></li>
-              <li><span class="menu-item-name">Latte</span><span class="menu-item-line"></span><span class="menu-item-note">clásico / vainilla</span></li>
-              <li><span class="menu-item-name">Filtrado del día</span><span class="menu-item-line"></span><span class="menu-item-note">origen rotativo</span></li>
-              <li><span class="menu-item-name">Cold brew</span><span class="menu-item-line"></span><span class="menu-item-note">12 h de infusión</span></li>
+              <li><span class="menu-item-name">Espresso</span><span class="menu-item-line"></span><span class="menu-item-note">simple / doble</span><button class="menu-add" type="button" data-add-product="espresso" aria-label="Añadir espresso">$2.50 +</button></li>
+              <li><span class="menu-item-name">Americano</span><span class="menu-item-line"></span><span class="menu-item-note">caliente / hielo</span><button class="menu-add" type="button" data-add-product="americano" aria-label="Añadir americano">$3.20 +</button></li>
+              <li><span class="menu-item-name">Cappuccino</span><span class="menu-item-line"></span><span class="menu-item-note">cremoso</span><button class="menu-add" type="button" data-add-product="cappuccino" aria-label="Añadir cappuccino">$3.80 +</button></li>
+              <li><span class="menu-item-name">Latte de la casa</span><span class="menu-item-line"></span><span class="menu-item-note">chocolate / panela</span><button class="menu-add" type="button" data-add-product="latte" aria-label="Añadir latte de la casa">$4.20 +</button></li>
+              <li><span class="menu-item-name">V60 del día</span><span class="menu-item-line"></span><span class="menu-item-note">origen rotativo</span><button class="menu-add" type="button" data-add-product="v60" aria-label="Añadir V60 del día">$4.80 +</button></li>
+              <li><span class="menu-item-name">Cold brew cítrico</span><span class="menu-item-line"></span><span class="menu-item-note">18 h de infusión</span><button class="menu-add" type="button" data-add-product="cold-brew" aria-label="Añadir cold brew cítrico">$4.50 +</button></li>
             </ul>
           </div>
           <div class="menu-list-col">
             <h3 class="menu-list-title">Para acompañar</h3>
             <ul class="menu-list">
-              <li><span class="menu-item-name">Croissant de mantequilla</span><span class="menu-item-line"></span><span class="menu-item-note">horneado diario</span></li>
-              <li><span class="menu-item-name">Torta de zanahoria</span><span class="menu-item-line"></span><span class="menu-item-note">casera</span></li>
-              <li><span class="menu-item-name">Brownie de chocolate</span><span class="menu-item-line"></span><span class="menu-item-note">70% cacao</span></li>
-              <li><span class="menu-item-name">Tostada de la casa</span><span class="menu-item-line"></span><span class="menu-item-note">pan artesanal</span></li>
+              <li><span class="menu-item-name">Croissant de mantequilla</span><span class="menu-item-line"></span><span class="menu-item-note">horneado diario</span><button class="menu-add" type="button" data-add-product="croissant" aria-label="Añadir croissant">$3.50 +</button></li>
+              <li><span class="menu-item-name">Torta de zanahoria</span><span class="menu-item-line"></span><span class="menu-item-note">casera</span><button class="menu-add" type="button" data-add-product="carrot-cake" aria-label="Añadir torta de zanahoria">$4.00 +</button></li>
+              <li><span class="menu-item-name">Brownie de chocolate</span><span class="menu-item-line"></span><span class="menu-item-note">70% cacao</span><button class="menu-add" type="button" data-add-product="brownie" aria-label="Añadir brownie">$3.50 +</button></li>
+              <li><span class="menu-item-name">Tostada de la casa</span><span class="menu-item-line"></span><span class="menu-item-note">pan artesanal</span><button class="menu-add" type="button" data-add-product="toast" aria-label="Añadir tostada de la casa">$5.00 +</button></li>
             </ul>
-            <p class="menu-list-footnote">* Carta de referencia. Pregunta por opciones del día.</p>
+            <p class="menu-list-footnote">Precios referenciales en USD. Pregunta por opciones del día.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finder-section" id="encuentra-tu-cafe" aria-labelledby="finder-title">
+      <div class="container finder-grid">
+        <div>
+          <p class="eyebrow">Una taza a tu medida</p>
+          <h2 class="section-title" id="finder-title">¿Qué te provoca hoy?</h2>
+          <p class="finder-intro">Cuéntanos qué perfil te gusta y te recomendamos algo de la carta.</p>
+        </div>
+        <div class="finder-panel">
+          <fieldset class="finder-choices">
+            <legend>Elige tu momento</legend>
+            <button type="button" class="finder-choice is-selected" data-profile="suave" aria-pressed="true">Algo suave</button>
+            <button type="button" class="finder-choice" data-profile="frutal" aria-pressed="false">Frutal y fresco</button>
+            <button type="button" class="finder-choice" data-profile="intenso" aria-pressed="false">Intenso y clásico</button>
+          </fieldset>
+          <div class="finder-result" data-finder-result aria-live="polite">
+            <p class="finder-result-label">Tu recomendación</p>
+            <h3 data-finder-name>Latte de la casa</h3>
+            <p data-finder-description>Espresso suave con notas de chocolate y panela.</p>
+            <button class="add-to-cart" type="button" data-finder-add>Añadir recomendación · $4.20</button>
           </div>
         </div>
       </div>
@@ -270,37 +304,19 @@
     </div>
   </footer>
 
-  <script>
-    const toggle = document.querySelector('[data-menu-toggle]');
-    const nav = document.querySelector('[data-nav]');
-    const header = document.querySelector('[data-header]');
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        nav.classList.toggle('is-open', !open);
-        document.body.classList.toggle('nav-open', !open);
-      });
-      nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('is-open');
-        document.body.classList.remove('nav-open');
-      }));
-    }
-    const onScroll = () => { if (header) header.classList.toggle('is-scrolled', window.scrollY > 20); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    // Soft reveal
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReduced && 'IntersectionObserver' in window) {
-      const targets = document.querySelectorAll('.story-media, .story-body, .menu-card, .menu-list-wrap, .gallery-item, .visit-intro, .visit-details, .quote-banner-text');
-      targets.forEach((el) => el.classList.add('reveal'));
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-      }, { threshold: 0.12 });
-      targets.forEach((el) => io.observe(el));
-    }
-  </script>
+  <dialog class="cart-dialog" data-cart-dialog aria-labelledby="cart-title">
+    <div class="cart-dialog-head">
+      <div><p class="eyebrow">Tu selección</p><h2 id="cart-title">Tu pedido</h2></div>
+      <button class="cart-close" type="button" data-close-cart aria-label="Cerrar pedido">Cerrar</button>
+    </div>
+    <div class="cart-items" data-cart-items></div>
+    <p class="cart-total" data-cart-total></p>
+    <div class="cart-actions">
+      <button class="btn btn-ghost" type="button" data-copy-order>Copiar pedido</button>
+      <button class="cart-clear" type="button" data-clear-cart>Vaciar pedido</button>
+    </div>
+    <p class="cart-feedback" data-cart-feedback role="status" aria-live="polite">Los precios son referenciales. Copia tu pedido para compartirlo con la cafetería.</p>
+  </dialog>
+  <script src="script.js" defer></script>
 </body>
 </html>
